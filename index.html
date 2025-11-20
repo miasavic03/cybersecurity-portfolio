@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mia Savic - Cybersecurity Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --primary-light: #64b5f6;
+            --secondary: #f5f5f5;
+            --accent: #ff5722;
+            --dark: #202124;
+            --light: #ffffff;
+            --gray: #5f6368;
+            --gray-light: #dadce0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .hero .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .hero .btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .hero .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .hero .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--secondary);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .education-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .education-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Cybersecurity Sections */
+        .cybersecurity-section {
+            background-color: var(--light);
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .topic-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .topic-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .ai-note {
+            background-color: #e8f0fe;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* Resume Section */
+        .resume {
+            background-color: var(--secondary);
+        }
+        
+        .resume-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resume-item {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .resume-item h3 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resume-item h3 i {
+            font-size: 1.2rem;
+        }
+        
+        .cert-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .cert-badge {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--light);
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: var(--gray-light);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Mia Savic</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#cybersecurity">Cybersecurity</a></li>
+                    <li><a href="#resume">Resume</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Cybersecurity Portfolio</h1>
+            <p>Passionate, hardworking, and resilient individual with a focus on cybersecurity principles and practices. Currently pursuing a Bachelor of Cybersecurity at Jarvis Christian University.</p>
+            <div class="hero-btns">
+                <a href="#cybersecurity" class="btn">Explore Cybersecurity</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a passionate, hardworking, and resilient individual who thrives on challenges and embraces opportunities for growth. Bilingual in English and Serbian, I excel at managing multiple tasks and approach every responsibility with dedication and a positive attitude.</p>
+                    <p>As a Senior at Jarvis Christian University pursuing a Bachelor of Cybersecurity with a 3.6 GPA, I'm developing the technical skills and knowledge needed to protect digital assets and infrastructure. My background in business administration provides me with a unique perspective on organizational security needs.</p>
+                    <p>Beyond academics, I'm a dedicated student athlete on the Women's Soccer Team, committing over 15 hours weekly to practice and competition. This experience has strengthened my teamwork, discipline, and time management skills.</p>
+                    
+                    <h3>Education</h3>
+                    <div class="education-item">
+                        <h4>Jarvis Christian University, Hawkins, TX</h4>
+                        <p>Bachelor of Cybersecurity | GPA: 3.6</p>
+                        <p>Expected Graduation: May 2026</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Srednja Strucna Skola High School, Bar, Montenegro</h4>
+                        <p>Diploma in Nursing | GPA: 3.5</p>
+                        <p>Graduated: June 2022</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="profile-img-placeholder">
+                        <i class="fas fa-user-circle" style="font-size: 300px; color: #1a73e8;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cybersecurity Sections -->
+    <section class="cybersecurity-section" id="cybersecurity">
+        <div class="container">
+            <h2>Cybersecurity Focus Areas</h2>
+            <div class="topics-grid">
+                <!-- Identity and Access Management -->
+                <div class="topic-card">
+                    <div class="topic-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Identity and Access Management (IAM)</h3>
+                    <p><strong>Definition:</strong> IAM is a framework of policies and technologies that ensures the right individuals have appropriate access to technology resources. It manages digital identities and controls user access to critical information within an organization.</p>
+                    <p><strong>Real-world Example:</strong> A large financial institution implements multi-factor authentication and role-based access control to protect customer data. When an employee tries to access sensitive financial records, the system verifies their identity through multiple factors and only grants access if their role requires it.</p>
+                    <p><strong>Why it Matters:</strong> IAM is crucial for preventing unauthorized access, reducing insider threats, and maintaining regulatory compliance. As cyber threats evolve, robust IAM systems become essential for protecting organizational assets.</p>
+                    <p><strong>Job Requirement:</strong> Cybersecurity Analyst at TechSecure Inc. requires "experience implementing and maintaining IAM solutions, including SSO, MFA, and role-based access control policies."</p>
+                    <div class="ai-note">
+                        <strong>AI Assistance:</strong> AI helped research current IAM best practices and generate a realistic job description example based on industry standards.
+                    </div>
+                </div>
+                
+                <!-- Endpoint/Mobile Security -->
+                <div class="topic-card">
+                    <div class="topic-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Endpoint/Mobile Security</h3>
+                    <p><strong>Definition:</strong> Endpoint security protects network-connected devices like computers, smartphones, and tablets from cyber threats. Mobile security specifically focuses on protecting portable devices and the data they access.</p>
+                    <p><strong>Real-world Example:</strong> A healthcare organization implements mobile device management (MDM) to secure doctors' tablets containing patient records. The MDM solution enforces encryption, remote wipe capabilities, and app whitelisting to protect sensitive health information.</p>
+                    <p><strong>Why it Matters:</strong> With the rise of remote work and BYOD (Bring Your Own Device) policies, endpoint security has become a critical frontline defense. Mobile devices are particularly vulnerable to theft, loss, and malware attacks.</p>
+                    <p><strong>Job Requirement:</strong> Network Security Specialist at Global Corp seeks candidates with "knowledge of endpoint protection platforms, mobile device management, and vulnerability assessment tools for diverse device environments."</p>
+                    <div class="ai-note">
+                        <strong>AI Assistance:</strong> AI assisted in compiling current endpoint security challenges and creating a relevant case study for the healthcare industry.
+                    </div>
+                </div>
+                
+                <!-- Cryptography -->
+                <div class="topic-card">
+                    <div class="topic-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Cryptography</h3>
+                    <p><strong>Definition:</strong> Cryptography is the practice of securing information and communications through codes so that only the intended recipients can read and process it. It involves techniques for encrypting and decrypting data.</p>
+                    <p><strong>Real-world Example:</strong> An e-commerce platform uses SSL/TLS encryption to protect customers' payment information during transactions. The website implements cryptographic protocols to create a secure connection between the user's browser and the company's servers.</p>
+                    <p><strong>Why it Matters:</strong> Cryptography forms the foundation of data confidentiality, integrity, and authentication in digital systems. It's essential for securing online transactions, protecting sensitive data, and verifying digital identities.</p>
+                    <p><strong>Job Requirement:</strong> Security Engineer at DataShield Solutions requires "understanding of cryptographic principles, experience with encryption algorithms, and knowledge of PKI implementation."</p>
+                    <div class="ai-note">
+                        <strong>AI Assistance:</strong> AI helped explain complex cryptographic concepts in accessible language and provided a practical e-commerce application example.
+                    </div>
+                </div>
+                
+                <!-- Incident Response -->
+                <div class="topic-card">
+                    <div class="topic-icon">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <h3>Incident Response</h3>
+                    <p><strong>Definition:</strong> Incident response is an organized approach to addressing and managing the aftermath of a security breach or cyberattack. The goal is to handle the situation in a way that limits damage and reduces recovery time and costs.</p>
+                    <p><strong>Real-world Example:</strong> A retail company experiences a ransomware attack that encrypts their point-of-sale systems. Their incident response team follows a predefined plan: isolating affected systems, assessing the damage, recovering from backups, and notifying appropriate stakeholders.</p>
+                    <p><strong>Why it Matters:</strong> Even with robust preventive measures, security incidents can occur. A well-prepared incident response capability minimizes business disruption, protects reputation, and may be required for regulatory compliance.</p>
+                    <p><strong>Job Requirement:</strong> Cybersecurity Incident Responder at SecureNet Inc. looks for "experience developing and executing incident response plans, digital forensics skills, and ability to work under pressure during security events."</p>
+                    <div class="ai-note">
+                        <strong>AI Assistance:</strong> AI assisted in creating a realistic ransomware scenario and outlining the key steps in an effective incident response process.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="resume" id="resume">
+        <div class="container">
+            <h2>Experience & Certifications</h2>
+            <div class="resume-content">
+                <div class="resume-item">
+                    <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                    <div class="experience-item">
+                        <h4>Mathematics & English Tutor</h4>
+                        <p>Jarvis Christian University | Oct 2023 - Apr 2024</p>
+                        <p>Provided academic support and adapted teaching methods for diverse learning styles.</p>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Library Assistant</h4>
+                        <p>Jarvis Christian University | Sep 2024 - Apr 2025</p>
+                        <p>Managed front-desk operations and enhanced library organization and accessibility.</p>
+                    </div>
+                </div>
+                
+                <div class="resume-item">
+                    <h3><i class="fas fa-trophy"></i> Leadership & Activities</h3>
+                    <ul>
+                        <li>Women's Soccer Team - Student Athlete</li>
+                        <li>Member of NABA & ENACTUS</li>
+                        <li>International Office Volunteer</li>
+                    </ul>
+                </div>
+                
+                <div class="resume-item">
+                    <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                    <div class="cert-badges">
+                        <span class="cert-badge">FEMA IS-42: Social Media in Emergency Management</span>
+                        <span class="cert-badge">FEMA IS-100.c: Introduction to Incident Command System</span>
+                        <span class="cert-badge">FEMA IS-700.b: National Incident Management System</span>
+                        <span class="cert-badge">FEMA IS-15.b: Special Events Contingency Planning</span>
+                        <span class="cert-badge">CPR Certification</span>
+                        <span class="cert-badge">Responsive Web Design - FreeCodeCamp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>miausavic36@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <h4>LinkedIn</h4>
+                            <p>linkedin.com/in/mia-savic-641379309</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h4>Education</h4>
+                            <p>Jarvis Christian University</p>
+                            <p>Bachelor of Cybersecurity</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Mia Savic</div>
+                    <p>Cybersecurity Student & Professional</p>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Mia Savic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
